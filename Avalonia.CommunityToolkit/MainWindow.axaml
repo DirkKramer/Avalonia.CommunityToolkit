@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+		xmlns:local="clr-namespace:Avalonia.CommunityToolkit"
+		x:Class="Avalonia.CommunityToolkit.MainWindow"
+		Title="Avalonia.CommunityToolkit" Width="500"
+		x:DataType="local:MainViewModel">
+	<Grid RowDefinitions="auto,auto,*,auto" RowSpacing="10">
+
+		<Border BorderBrush="White" BorderThickness="1" CornerRadius="10" Margin="10">
+			<StackPanel Spacing="10" Margin="10">
+				<TextBlock Text="Text Validation" FontSize="24" Margin="10"/>
+				<TextBox Watermark="Required Text" UseFloatingWatermark="True" Text="{Binding RequiredText}" ></TextBox>
+				<TextBox Watermark="Normal Text" UseFloatingWatermark="True" Text="{Binding NormalText}" ></TextBox>
+				<TextBox Watermark="Email" UseFloatingWatermark="True" Text="{Binding EmailValidated}" ></TextBox>
+				<TextBox Watermark="Sized Text" UseFloatingWatermark="True" Text="{Binding SizedText}" ></TextBox>
+			</StackPanel>
+		</Border>
+
+		<Border Grid.Row="1" BorderBrush="White" BorderThickness="1" CornerRadius="10" Margin="10">
+			<StackPanel Spacing="10" Margin="10">
+				<TextBlock Text="Number Validation" FontSize="24" Margin="10"/>
+				<TextBox     Watermark="Required Number" UseFloatingWatermark="True" Text="{Binding RequiredNumber}" ></TextBox>
+				<TextBox Watermark="Ranged Number" UseFloatingWatermark="True" Text="{Binding RangedNumber}" ></TextBox>
+			</StackPanel>
+		</Border>
+
+
+		<Button Command="{Binding ContinueCommand}"
+		HorizontalContentAlignment="Center" 
+		HorizontalAlignment="Center" 
+		VerticalAlignment="Center" 
+		Width="200" 
+		Margin="5" 
+		Grid.Row="3" 
+	>Continue</Button>
+
+	</Grid>
+</Window>
